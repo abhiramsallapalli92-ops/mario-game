@@ -1,0 +1,286 @@
+:root {
+  --ink: #1b1030;
+  --gold: #ffd166;
+  --mist: #e9f6ff;
+  --heart: #ff6b8a;
+  --teal: #7ff3e0;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #07061a;
+  overflow: hidden;
+  font-family: 'Nunito', system-ui, sans-serif;
+  color: var(--mist);
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: none;
+}
+
+#stage {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(100vw, calc(100vh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  container-type: inline-size;
+  overflow: hidden;
+  background: #000;
+}
+
+canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+}
+
+.hidden { display: none !important; }
+
+/* HUD */
+#hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  font-family: 'Bungee', 'Nunito', sans-serif;
+  font-size: 3cqw;
+  color: #fff;
+  text-shadow: 0 0.35cqw 0 var(--ink);
+  z-index: 3;
+}
+.hud-left, .hud-right {
+  position: absolute;
+  top: 2.4cqw;
+  display: flex;
+  gap: 2.4cqw;
+  align-items: center;
+}
+.hud-left { left: 2.4cqw; }
+.hud-right { right: 2.4cqw; }
+#hLives { color: var(--heart); }
+#hCoins { color: var(--gold); }
+.hud-mid {
+  position: absolute;
+  left: 50%;
+  top: 2.4cqw;
+  transform: translateX(-50%);
+  text-align: center;
+}
+.hud-mid small {
+  display: block;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 1.9cqw;
+  color: var(--teal);
+  text-shadow: 0 0.2cqw 0 var(--ink);
+  min-height: 2cqw;
+}
+.hud-pause {
+  pointer-events: auto;
+  font-family: 'Bungee', sans-serif;
+  font-size: 2.6cqw;
+  background: rgba(27, 16, 48, 0.6);
+  color: #fff;
+  border: 0.25cqw solid rgba(255, 255, 255, 0.35);
+  border-radius: 1cqw;
+  padding: 0.6cqw 1.4cqw;
+  cursor: pointer;
+}
+
+/* Banner and fade */
+#banner {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 38%;
+  text-align: center;
+  font-family: 'Bungee', sans-serif;
+  font-size: 4.6cqw;
+  color: #fff6d6;
+  text-shadow: 0 0.5cqw 0 var(--ink), 0 0 2cqw rgba(255, 209, 102, 0.6);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 8;
+}
+#banner.show { animation: banner 2.2s ease forwards; }
+@keyframes banner {
+  0% { opacity: 0; transform: translateY(1cqw); }
+  15% { opacity: 1; transform: translateY(0); }
+  75% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-0.5cqw); }
+}
+
+#fade {
+  position: absolute;
+  inset: 0;
+  background: #0b0820;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 20;
+}
+#fade.on { opacity: 1; }
+
+/* Screens */
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.4cqw;
+  padding: 4cqw;
+  text-align: center;
+  background: radial-gradient(ellipse at center, rgba(8, 4, 24, 0.15) 0%, rgba(8, 4, 24, 0.78) 80%);
+  z-index: 10;
+  animation: fadeIn 0.35s ease;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.title {
+  margin: 0;
+  font-family: 'Bungee', sans-serif;
+  font-weight: 400;
+  font-size: 10cqw;
+  line-height: 1;
+  color: #fff6d6;
+  text-shadow:
+    0 0.6cqw 0 #c4572a,
+    0 1.2cqw 0 #5a2a4b,
+    0 0 3cqw rgba(127, 243, 224, 0.35);
+  letter-spacing: 0.2cqw;
+}
+
+.h2 {
+  margin: 0;
+  font-family: 'Bungee', sans-serif;
+  font-weight: 400;
+  font-size: 5cqw;
+  color: var(--gold);
+  text-shadow: 0 0.4cqw 0 var(--ink);
+}
+
+.lede {
+  margin: 0;
+  font-size: 2.4cqw;
+  font-weight: 600;
+  max-width: 60cqw;
+  line-height: 1.45;
+  color: #e4f1ff;
+  text-shadow: 0 0.2cqw 0 var(--ink);
+}
+
+.score {
+  margin: 0;
+  font-size: 2.6cqw;
+  font-weight: 800;
+}
+.score b {
+  font-family: 'Bungee', sans-serif;
+  font-weight: 400;
+  color: var(--gold);
+}
+
+.hint {
+  margin: 1cqw 0 0;
+  font-size: 1.7cqw;
+  opacity: 0.8;
+  max-width: 70cqw;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.6cqw;
+}
+
+/* Buttons */
+.btn {
+  font-family: 'Bungee', sans-serif;
+  font-size: 2.6cqw;
+  min-width: 26cqw;
+  padding: 1.3cqw 3.2cqw;
+  border: 0;
+  border-radius: 999px;
+  background: #fff3c4;
+  color: var(--ink);
+  box-shadow: 0 0.8cqw 0 #b97a2b;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.2s ease;
+}
+.btn:hover { transform: translateY(-0.3cqw); background: #fff9dd; }
+.btn:active { transform: translateY(0.5cqw); box-shadow: 0 0.2cqw 0 #b97a2b; }
+.btn.primary { background: var(--gold); }
+.btn.wide { min-width: 36cqw; }
+.btn.ghost { background: transparent; color: #ffb3c4; box-shadow: none; border: 0.25cqw solid #ffb3c4; }
+.btn:disabled, .btn.locked { opacity: 0.4; cursor: not-allowed; transform: none; }
+.btn:focus-visible { outline: 0.4cqw solid var(--teal); outline-offset: 0.6cqw; }
+
+.stage-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4cqw;
+  width: 46cqw;
+}
+.stage-list .btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  font-size: 2.2cqw;
+  text-align: left;
+}
+.stage-list .btn small {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 1.8cqw;
+  color: #6b4a2b;
+}
+
+/* Touch controls */
+#touch {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: none;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 0 3cqw 3cqw;
+  z-index: 6;
+  pointer-events: none;
+}
+body.touch.playing #touch { display: flex; }
+.pad { display: flex; gap: 2cqw; }
+#touch button {
+  pointer-events: auto;
+  width: 13cqw;
+  height: 13cqw;
+  border-radius: 50%;
+  border: 0.3cqw solid rgba(255, 255, 255, 0.5);
+  background: rgba(27, 16, 48, 0.45);
+  color: #fff;
+  font-family: 'Bungee', sans-serif;
+  font-size: 2.6cqw;
+}
+#touch button.sm { width: 9cqw; height: 9cqw; font-size: 1.8cqw; }
+#touch button.lg { width: 15cqw; height: 15cqw; background: rgba(255, 209, 102, 0.45); }
+#touch button.on { background: rgba(127, 243, 224, 0.55); }
+
+@media (max-width: 640px) {
+  .lede { font-size: 3.4cqw; }
+  .btn { font-size: 3.4cqw; }
+  .hint { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen, #banner.show { animation: none; }
+  .btn { transition: none; }
+}

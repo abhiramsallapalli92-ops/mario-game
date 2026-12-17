@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Glimmerfall</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="game" width="320" height="180" aria-label="Glimmerfall game view"></canvas>
+
+  <div id="hud" class="hidden">
+    <div class="hud-left">
+      <span id="hLives">♥ 3</span>
+      <span id="hCoins">● 0</span>
+    </div>
+    <div class="hud-mid">
+      <span id="hStage">1-1</span>
+      <small id="hPower"></small>
+    </div>
+    <div class="hud-right">
+      <span id="hScore">000000</span>
+      <button class="hud-pause" data-act="pause" aria-label="Pause">II</button>
+    </div>
+  </div>
+
+  <div id="banner"></div>
+  <div id="fade"></div>
+
+  <div id="touch" aria-hidden="true">
+    <div class="pad">
+      <button data-hold="L" aria-label="Left">◀</button>
+      <button data-hold="R" aria-label="Right">▶</button>
+    </div>
+    <div class="pad">
+      <button data-hold="S" class="sm">RUN</button>
+      <button data-hold="F" class="sm">FIRE</button>
+      <button data-hold="J" class="lg">JUMP</button>
+    </div>
+  </div>
+
+  <section class="screen" id="menu">
+    <h1 class="title">Glimmerfall</h1>
+    <p class="lede">Gather the lost light shards and bring the valley back to life.</p>
+    <div class="stack">
+      <button class="btn primary" data-act="play">Play</button>
+      <button class="btn" data-act="stages">Stages</button>
+      <button class="btn" data-act="settings">Settings</button>
+    </div>
+    <p class="hint">Move: A D or arrows · Jump: Space, W or Up · Run: Shift · Fire: X or J · Pause: Esc</p>
+  </section>
+
+  <section class="screen hidden" id="stages">
+    <h2 class="h2">Choose a stage</h2>
+    <div id="stageList" class="stage-list"></div>
+    <button class="btn" data-act="back">Back</button>
+  </section>
+
+  <section class="screen hidden" id="settings">
+    <h2 class="h2">Settings</h2>
+    <div class="stack">
+      <button class="btn wide" data-act="toggle-sfx" id="tSfx">Sound effects</button>
+      <button class="btn wide" data-act="toggle-music" id="tMusic">Music</button>
+      <button class="btn wide" data-act="toggle-touch" id="tTouch">Touch controls</button>
+      <button class="btn ghost" data-act="reset">Erase progress</button>
+    </div>
+    <button class="btn" data-act="back">Back</button>
+  </section>
+
+  <section class="screen hidden" id="pause">
+    <h2 class="h2">Paused</h2>
+    <div class="stack">
+      <button class="btn primary" data-act="resume">Resume</button>
+      <button class="btn" data-act="restart">Restart stage</button>
+      <button class="btn" data-act="quit">Title</button>
+    </div>
+  </section>
+
+  <section class="screen hidden" id="clear">
+    <h2 class="h2">Stage clear</h2>
+    <p class="lede" id="clearText"></p>
+    <p class="score">Score <b id="clearScore">0</b></p>
+    <div class="stack">
+      <button class="btn primary" data-act="next">Next stage</button>
+      <button class="btn" data-act="quit">Title</button>
+    </div>
+  </section>
+
+  <section class="screen hidden" id="over">
+    <h2 class="h2">Out of lives</h2>
+    <p class="score">Score <b id="overScore">0</b></p>
+    <div class="stack">
+      <button class="btn primary" data-act="retry">Try again</button>
+      <button class="btn" data-act="quit">Title</button>
+    </div>
+  </section>
+
+  <section class="screen hidden" id="win">
+    <h2 class="h2">The valley glows again</h2>
+    <p class="lede">You gathered every light shard. Thank you for playing.</p>
+    <p class="score">Score <b id="winScore">0</b></p>
+    <div class="stack">
+      <button class="btn primary" data-act="quit">Title</button>
+    </div>
+  </section>
+</main>
+<script src="game.js"></script>
+</body>
+</html>
